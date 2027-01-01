@@ -29,3 +29,40 @@ function reverse(arr, start, end) {
     end--;
   }
 }
+
+// ---------------------------------------------------------------------------------------------------
+
+
+var rotate = function(nums, k) {
+    let n = nums.length;
+
+    // If the array has 0 or 1 element, no rotation is needed
+    if (n <= 1) return;
+
+    // Handle cases where k is greater than the array length
+    k = k % n;
+
+    // Step 1: Reverse the entire array
+    reverse(nums, 0, n - 1);
+
+    // Step 2: Reverse the first k elements
+    reverse(nums, 0, k - 1);
+
+    // Step 3: Reverse the remaining elements
+    reverse(nums, k, n - 1);
+};
+
+// Helper function to reverse a portion of the array
+function reverse(arr, start, end) {
+
+    // Continue until the two pointers meet
+    while (start < end) {
+
+        // Swap the elements at start and end
+        [arr[start], arr[end]] = [arr[end], arr[start]];
+
+        // Move both pointers towards the center
+        start++;
+        end--;
+    }
+}
